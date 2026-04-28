@@ -1354,11 +1354,12 @@ function renderRunProgram(distKm, basePaceMinPerKm, age, restHR) {
    TAB 5: CONCEPT 2 ROWING PROGRAM
    ============================================================ */
 function formatSeconds(totalSec) {
-  if (!isFinite(totalSec) || totalSec <= 0) return '—';
+  if (!isFinite(totalSec) || totalSec <= 0) return '-';
   const m = Math.floor(totalSec / 60);
-  const s = Math.round(totalSec - m*60);
-  return `${m}:${s.toString().padStart(2,'0')}`;
+  const s = Math.floor(totalSec % 60);
+  return `${m}:${s.toString().padStart(2, '0')}`;
 }
+
 
 function adjustSplit(baseSec, deltaSec) {
   return baseSec + deltaSec;
